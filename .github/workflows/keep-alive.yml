@@ -6,6 +6,9 @@ on:
     - cron: '0 17 * * *'
   workflow_dispatch:
 
+env:
+  TZ: Asia/Shanghai
+
 permissions:
   contents: write
 
@@ -18,8 +21,8 @@ jobs:
         run: echo "Keep alive at $(date)" >> .github/keep-alive.log
       - name: Commit if changed
         run: |
-          git config user.name "wei1104"
-          git config user.email "2728562635@qq.com"
+          git config user.name "Gaoser"
+          git config user.email "35029238+Gaoser@users.noreply.github.com"
           git add .github/keep-alive.log
           git diff --staged --quiet || git commit -m "chore: keep alive"
           git push
